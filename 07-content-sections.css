@@ -235,7 +235,7 @@ a.leist-card:hover .leist-card-more i {
 
 .cta-section p {
   font-size: clamp(1rem, 3vw, 1.3rem);
-  color: rgb(255, 255, 255);
+  color: rgba(255, 255, 255, 0.75); /* gleicher Ton wie die übrigen Fließtexte */
   margin-bottom: 2rem;
   line-height: 1.7;
 }
@@ -267,6 +267,16 @@ a.leist-card:hover .leist-card-more i {
   text-align: center;
 }
 
+/* Überschrift der CTA-Karte ("Projekt starten?" / "Website geplant?").
+   Früher gab es hier zwei verschiedene Stile (auf der Startseite
+   griff wegen eines ungültigen Selektors keiner der gedachten Stile). */
+.cta-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
 /* ── Kontaktformular (liegt inhaltlich innerhalb der .cta-card) ── */
 
 .contact-form {
@@ -277,12 +287,12 @@ a.leist-card:hover .leist-card-more i {
 }
 
 /* Eigener, zweiter Block für dasselbe Element, weil hier
-   zusätzlich die Einblend-Animation gesetzt wird (siehe Hinweis
-   zum doppelten "fadeIn"-Keyframe in 02-animations.css) */
+   zusätzlich die Einblend-Animation gesetzt wird ("fadeInUp",
+   siehe 02-animations.css) */
 .contact-form {
   opacity: 0;
   transform: translateY(20px);
-  animation: fadeIn 0.8s ease forwards;
+  animation: fadeInUp 0.8s ease forwards;
 }
 
 .contact-form input,
@@ -303,6 +313,7 @@ a.leist-card:hover .leist-card-more i {
 
 .contact-form button {
   padding: 0.9rem;
+  font-size: 1rem; /* wie .cta-btn; sonst nutzt der Browser 13px */
   background: #cc6300;
   border: 1px solid rgba(180, 80, 180, 0.4);
   color: white;
@@ -313,5 +324,9 @@ a.leist-card:hover .leist-card-more i {
 
 .contact-form button:hover {
   background: #964901b7;
+}
 
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }

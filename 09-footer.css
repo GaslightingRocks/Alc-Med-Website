@@ -1,9 +1,9 @@
 /* =============================================================
    09-footer.css – Alcedo Media
    -------------------------------------------------------------
-   Der Footer, der auf allen vier Seiten identisch eingebunden
-   ist (Copyright-Zeile + Links zu Impressum/Datenschutz/
-   Instagram).
+   Der Footer, der auf allen fünf Seiten identisch eingebunden
+   ist (Copyright-Zeile, "website by"-Zeile + Links zu Impressum/
+   Datenschutz/Instagram).
    ============================================================= */
 
 footer {
@@ -13,13 +13,14 @@ footer {
 }
 
 .footer-content p {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.55); /* vorher 0.4 – zu geringer Kontrast */
   font-size: 0.8rem;
   margin-bottom: 0.5rem;
 }
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap; /* auf sehr schmalen Handys umbrechen statt überlaufen */
   justify-content: center;
   gap: 1.5rem;
 }

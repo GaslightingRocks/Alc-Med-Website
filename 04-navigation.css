@@ -4,16 +4,9 @@
    Alles rund um die fixierte Topbar: Logo, Home-Button, das
    Desktop-Nav-Menü und das mobile Hamburger-Menü.
 
-   ⚠️ Hinweis zur Struktur dieser Datei:
-   ".hamburger", ".nav" und ".nav a" werden hier zweimal definiert
-   (einmal unter "Hamburger Button", einmal unter "Desktop Nav").
-   Das war schon in der ursprünglichen style.css so. Da die beiden
-   Blöcke sich zum Teil ergänzen (unterschiedliche Eigenschaften)
-   und zum Teil überschreiben, wurden BEIDE unverändert und in
-   ihrer ursprünglichen Reihenfolge übernommen, um die Optik 1:1
-   identisch zu halten. Beim nächsten Aufräumen könnten beide
-   Blöcke zu jeweils einem zusammengeführt werden – aktuell aber
-   bewusst nicht angefasst.
+   ✅ Aufgeräumt: ".hamburger" war früher zweimal definiert (die
+   zweite Definition überschrieb die erste größtenteils). Beide
+   sind jetzt zu EINEM Block zusammengeführt – Optik unverändert.
 
    Die @media(max-width: 600px)-Regel, die das Hamburger-Menü
    überhaupt erst sichtbar macht, liegt in 10-responsive.css
@@ -84,23 +77,7 @@
 }
 
 
-/* ── Hamburger Button: 1. Definition ──────────────────────── */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
-  margin-left: auto;
-}
-
-.hamburger span {
-  width: 26px;
-  height: 2px;
-  background: white;
-  transition: 0.3s;
-}
-
-/* ── Desktop-Nav: 2. Definition (siehe Hinweis im Datei-Kopf) ── */
+/* ── Desktop-Nav ───────────────────────────────────────────── */
 .nav {
   list-style: none;
   display: flex;
@@ -140,7 +117,7 @@ body.menu-open .menu-overlay {
   opacity: 1;
   pointer-events: auto;
 }
-/* ── Hamburger Button: 2. Definition (nur mobil sichtbar) ─── */
+/* ── Hamburger Button (nur mobil sichtbar, siehe 10-responsive.css) ─── */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -187,7 +164,12 @@ body.menu-open .menu-overlay {
   -webkit-text-fill-color: transparent;
 }
 
-.topbar.scrolled .navbar-brand-text {
+.topbar.scrolled .navbar-brand-text,
+.topbar--brand .navbar-brand-text {
   opacity: 1;
   max-width: 200px; /* Breite, die der Text benötigt */
 }
+
+/* ".topbar--brand": Schriftzug dauerhaft sichtbar. Für Unterseiten
+   ohne großes Hero-Logo (Referenzen, Impressum, Datenschutz), wo es
+   keinen Grund gibt, den Namen erst beim Scrollen einzublenden. */

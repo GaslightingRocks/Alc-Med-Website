@@ -6,6 +6,10 @@
    3.  Bild-Lightbox: Öffnen & Schließen
    4.  Kontaktformular
    5.  Hamburger-Menü: Toggle
+   6.  Referenzen-Seite: Projekte aus Datenliste rendern
+
+   Tastatur: Kacheln sind per Tab erreichbar (Enter/Leertaste öffnet),
+   Esc schließt Menü/Video/Bild, ←/→ blättern in der Lightbox.
    ============================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -67,16 +71,25 @@ document.addEventListener('DOMContentLoaded', () => {
     el.classList.remove('closing');
   }
 
+  // Merkt sich, welches Element vor dem Öffnen eines Overlays den Fokus
+  // hatte, und gibt ihn beim Schließen zurück (wichtig für Tastatur-Nutzer).
+  let lastFocused = null;
+  function rememberFocus() { lastFocused = document.activeElement; }
+  function restoreFocus() {
+    if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
+    lastFocused = null;
+  }
+
 // Wandelt URLs (http/https) im Text automatisch in klickbare Links um
   function renderCaptionWithLinks(element, text) {
     element.textContent = '';
     if (!text) return;
 
-    const urlRegex = /(https?:\/\/[^\s]+)/g;
-    const parts = text.split(urlRegex);
-
-    parts.forEach(part => {
-      if (urlRegex.test(part)) {
+    // split() mit Capture-Gruppe liefert abwechselnd Text und URL:
+    // gerade Indizes = Text, ungerade Indizes = URL.
+    text.split(/(https?:\/\/[^\s]+)/).forEach((part, i) => {
+      if (part === '') return;
+      if (i % 2 === 1) {
         const link = document.createElement('a');
         link.href = part;
         link.target = '_blank';
@@ -112,16 +125,23 @@ document.addEventListener('DOMContentLoaded', () => {
     currentVideoId = link.getAttribute('data-youtube');
     const caption = link.getAttribute('data-caption') || '';
 
+    rememberFocus();
     cancelClose(youtubeModal);
     youtubeCaption.textContent = caption;
     youtubeModal.style.display = 'flex';
     consentBox.style.display = 'flex';
     youtubeIframe.src = '';
+    youtubeClose.focus({ preventScroll: true });
   });
 
   consentBtn.addEventListener('click', () => {
+    // data-youtube enthält teils noch den Teilen-Parameter ("ID?si=…").
+    // Würde man daran "?autoplay=1" hängen, stünde ein zweites "?" in der
+    // URL und YouTube ignorierte das Autoplay. Darum nur die reine ID nehmen.
+    const videoId = String(currentVideoId || '').split('?')[0];
+    if (!videoId) return;
     youtubeIframe.src =
-      `https://www.youtube-nocookie.com/embed/${currentVideoId}?autoplay=1`;
+      `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
     consentBox.style.display = 'none';
   });
 
@@ -133,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
       youtubeModal.style.display = 'none';
       consentBox.style.display = 'flex';
       youtubeCaption.textContent = '';
+      restoreFocus();
     });
   };
 
@@ -169,8 +190,10 @@ document.addEventListener('DOMContentLoaded', () => {
     lbIndex  = startIndex;
 
     // 1. SOFORT öffnen, damit der Klick sich direkt responsiv anfühlt!
+    rememberFocus();
     cancelClose(lightboxEl);
     lightboxEl.classList.add('active');
+    document.querySelector('.lightbox-close').focus({ preventScroll: true });
 
     // 2. Inhalt direkt rendern (das große Bild lädt parallel im Tag)
     renderLightbox();
@@ -178,7 +201,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeLightbox() {
     const lightboxEl = document.getElementById('image-lightbox');
-    animateClose(lightboxEl, () => lightboxEl.classList.remove('active'));
+    animateClose(lightboxEl, () => {
+      lightboxEl.classList.remove('active');
+      restoreFocus();
+    });
   }
 
  async function renderLightbox() {
@@ -212,6 +238,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 4. Bild-Quelle und Text zuweisen
     imgElement.src = item.src;
+    // Erste Zeile der Unterschrift als alt-Text (für Screenreader)
+    imgElement.alt = (item.caption || '').split('\n')[0].trim();
     renderCaptionWithLinks(captionElement, item.caption);
 
     // 5. Einblenden steuern
@@ -278,6 +306,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Kacheln per Tastatur erreichbar machen (Tab) und mit Enter/Leertaste öffnen.
+  // <a>-Kacheln (Videos auf der Startseite) können das von Haus aus.
+  function enhanceTiles() {
+    document.querySelectorAll('.gallery-item-wrapper.image-item, .gallery-item-wrapper.youtube-link:not(a)')
+      .forEach(tile => {
+        tile.setAttribute('tabindex', '0');
+        tile.setAttribute('role', 'button');
+      });
+  }
+  enhanceTiles();
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const tile = e.target.closest && e.target.closest('.gallery-item-wrapper[role="button"]');
+    if (tile && e.target === tile) {
+      e.preventDefault();
+      tile.click();
+      return;
+    }
+    const closer = e.target.closest && e.target.closest('.close-btn, .lightbox-close');
+    if (closer) {
+      e.preventDefault();
+      closer.click();
+    }
+  });
+
+  // Esc schließt Bild/Video, ←/→ blättern in der Lightbox.
+  document.addEventListener('keydown', (e) => {
+    const lightboxEl = document.getElementById('image-lightbox');
+    const lbOpen = lightboxEl.classList.contains('active') && !lightboxEl.classList.contains('closing');
+    const ytOpen = youtubeModal.style.display === 'flex' && !youtubeModal.classList.contains('closing');
+
+    if (e.key === 'Escape') {
+      if (lbOpen) closeLightbox();
+      else if (ytOpen) closeYoutubeModal();
+    } else if (lbOpen && lbImages.length > 1) {
+      if (e.key === 'ArrowLeft')  document.getElementById('lb-prev').click();
+      if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+    }
+  });
+
   document.getElementById('lb-prev').addEventListener('click', () => {
     lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
     renderLightbox();
@@ -300,20 +369,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('kontaktform');
 
   if (form) {
+    const submitBtn = form.querySelector('button[type="submit"]');
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitBtn.disabled) return; // Doppelklick verhindern
 
-      const response = await fetch('https://formspree.io/f/xvzvwjoo', {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
+      const data = new FormData(form);
 
-      if (response.ok) {
-        form.reset();
-        alert('✅ Nachricht gesendet! Ich melde mich so bald wie möglich.');
-      } else {
-        alert('❌ Fehler beim Senden.');
+      // Das Feld "kontakt" nimmt E-Mail ODER Telefonnummer an. Formspree
+      // nutzt "_replyto" als Antwortadresse – wir setzen es nur, wenn
+      // wirklich eine E-Mail-Adresse eingegeben wurde.
+      const kontakt = String(data.get('kontakt') || '').trim();
+      if (kontakt.includes('@')) data.append('_replyto', kontakt);
+
+      const label = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wird gesendet …';
+
+      try {
+        const response = await fetch('https://formspree.io/f/xvzvwjoo', {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          form.reset();
+          alert('✅ Nachricht gesendet! Wir melden uns so bald wie möglich.');
+        } else {
+          alert('❌ Fehler beim Senden. Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt an info.alcedomedia@gmail.com.');
+        }
+      } catch (err) {
+        // z. B. keine Internetverbindung
+        alert('❌ Keine Verbindung. Bitte prüfen Sie Ihre Internetverbindung oder schreiben Sie uns direkt an info.alcedomedia@gmail.com.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = label;
       }
     });
   }
@@ -326,23 +418,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuOverlay = document.getElementById('menuOverlay');
   
   if (hamburger && nav) {
-   const toggleMenu = () => {
-      hamburger.classList.toggle('open');
-      nav.classList.toggle('open');
-      document.body.classList.toggle('menu-open'); // Schaltet die Abdunklung ein/aus
+    const setMenu = (open) => {
+      hamburger.classList.toggle('open', open);
+      nav.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open); // Abdunklung ein/aus
+      hamburger.setAttribute('aria-expanded', String(open));
     };
-    hamburger.addEventListener('click', toggleMenu);
-    
-    if (menuOverlay) {
-      menuOverlay.addEventListener('click', toggleMenu); // Klick auf den abgedunkelten Hintergrund schließt das Menü wieder
-    }
+
+    hamburger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+
+    // Klick auf den abgedunkelten Hintergrund schließt das Menü wieder
+    if (menuOverlay) menuOverlay.addEventListener('click', () => setMenu(false));
 
     nav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        nav.classList.remove('open');
-        document.body.classList.remove('menu-open');
-      });
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setMenu(false);
+        hamburger.focus();
+      }
     });
   }
 
@@ -357,24 +453,35 @@ document.addEventListener('DOMContentLoaded', () => {
   ───────────────────────────────────────────────────────── */
 
   const projectData = [
-    { type: 'video',   thumb: './KBF Jerus.webp',    youtube: '0O08ParzMEc?si=DoXPtKa6760mO6k_', caption: '2020 wurde der Song Jerusalema von Master KG durch selbstaufgenommene Tanzvideos zu einem weltweiten viralen Hit. Dieses Videos ist als teil dieser Challange entstanden.\n\n~Ari wirkte an der gesamten Produktion bei AP-Film mit, von der Planung über die Durchführung der Videoaufnahmen bis zur finalen Schnittbearbeitung'},
-    { type: 'video',   thumb: './KK RL.webp',        youtube: 'JMG1xBxL0fE?si=UpP2_S_4k72Jt41C',  caption: 'Bessere Arbeitsbedingungen, mehr Gehalt, mehr Wertschätzung – das fordert die stern-Bundestagspetition: Pflege braucht Würde.\n\n~Ari wirkte an der gesamten Produktion bei AP-Film, von der Planung über die Durchführung der Videoaufnahmen bis zur finalen Schnittbearbeitung' },
-    { type: 'video',   thumb: './911MilThum.png',    youtube: 'L6qSjLmOwjU?si=tO8hRNcLg51GVo6A',  caption: '911 MILLENNIUM haben das größte Buch der Welt über den 911er Porsche geschaffen – exklusiv, streng limitiert und nummeriert.\n\n~Ari hat bei AP-Film in der Postproduktion mitgewirkt' },
-    { type: 'gallery', thumb: './LederDeckblatt.webp', images:['Leder1.webp','Leder2.webp','Leder3.webp','Leder4.webp'], caption: "Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/\n\n~Milian erstellte Produktfotos von Lederprodukten welche auf der Website von Dickmann Leder verwendet werden."},
-    { type: 'gallery', thumb: './DeckHoch2.webp',    images: ['./wedding4.webp', './wedding1.webp', './wedding3.webp', './wedding5.webp', './wedding7.webp', './wedding6.webp', './wedding2.webp'] },
-    { type: 'gallery', thumb: './DeckPort.webp',     images:['./l1.webp','./l2.webp', './s1.webp', './s2.webp', './wedding7.webp','./wedding5.webp' , './wedding1.webp'] , caption: "Portraitfotografie \n\n *Zensiert zum Schutz der Privatsphäre"},
-    { type: 'gallery', thumb: './TiereDeck.webp',    images:['./a3.webp','./a4.webp', './a2.webp', './a5.webp', './a1.webp'] , caption: "Diese Bilder entstanden im Yala-Nationalpark in Srilanka"},
-    { type: 'image',   thumb: './Tripsdrill.jpg',    caption: "Erlebnispark Tripsdrill, Achterbahn. \n\n *Keine direkte geschäftliche Verbindung oder Beauftragung durch Tripsdrill"},
-    { type: 'gallery', thumb: './Lak.webp',          images: ['./1.jpg', './2.jpg', './3.jpg', './5.jpg', './6.jpg', './LakÖl.png'], caption:"Lakonikos verkauft hochwertiges Olivenöl direkt aus Griechenland, als auch weitere Oliven Produkte.\n\nFür Lakonikos erstellte Ari ein Kochbuch sowie Videos als Werbung für neu und Bestandskunden." },
+    { type: 'video',   thumb: './KBF Jerus.webp',    alt: 'Jerusalema-Challenge Video', youtube: '0O08ParzMEc?si=DoXPtKa6760mO6k_', caption: '2020 wurde der Song Jerusalema von Master KG durch selbstaufgenommene Tanzvideos zu einem weltweiten viralen Hit. Dieses Video ist als Teil dieser Challenge entstanden.\n\n~Ari wirkte an der gesamten Produktion bei AP-Film mit, von der Planung über die Durchführung der Videoaufnahmen bis zur finalen Schnittbearbeitung'},
+    { type: 'video',   thumb: './KK RL.webp',        alt: 'Kreiskliniken Reutlingen – Video zur Pflegepetition', youtube: 'JMG1xBxL0fE?si=UpP2_S_4k72Jt41C',  caption: 'Die Kreiskliniken Reutlingen teilen in diesem Video ihre Unterstützung der stern-Pflegepetition mit. Bessere Arbeitsbedingungen, mehr Gehalt, mehr Wertschätzung – das fordert die stern-Bundestagspetition.\n\n~Ari wirkte an der gesamten Produktion bei AP-Film, von der Planung über die Durchführung der Videoaufnahmen bis zur finalen Schnittbearbeitung' },
+    { type: 'video',   thumb: './911MilThum.png',    alt: '911 Millennium – Video zum Buchprojekt', youtube: 'L6qSjLmOwjU?si=tO8hRNcLg51GVo6A',  caption: '911 MILLENNIUM haben das größte Buch der Welt über den 911er Porsche geschaffen – exklusiv, streng limitiert und nummeriert.\n\n~Ari hat bei AP-Film in der Postproduktion mitgewirkt' },
+    { type: 'gallery', thumb: './LederDeckblatt.webp', alt: 'Produktfotografie für Dickmann Leder', images:['Leder1.webp','Leder2.webp','Leder3.webp','Leder4.webp'], caption: "Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/\n\n~Milian erstellte Produktfotos von Lederprodukten, welche auf der Website von Dickmann Leder verwendet werden."},
+    { type: 'gallery', thumb: './DeckHoch2.webp',    alt: 'Hochzeitsfotografie', images: ['./wedding4.webp', './wedding1.webp', './wedding3.webp', './wedding5.webp', './wedding7.webp', './wedding6.webp', './wedding2.webp'], caption: "Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit, welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre" },
+    { type: 'gallery', thumb: './DeckPort.webp',     alt: 'Portraitfotografie', images:['./l1.webp','./l2.webp', './s1.webp', './s2.webp', './wedding7.webp','./wedding5.webp' , './wedding1.webp'] , caption: "Portraitfotografie\n*Zensiert zum Schutz der Privatsphäre"},
+    { type: 'gallery', thumb: './TiereDeck.webp',    alt: 'Tierfotografie aus dem Yala-Nationalpark', images:['./a3.webp','./a4.webp', './a2.webp', './a5.webp', './a1.webp'] , caption: "Diese Bilder entstanden im Yala-Nationalpark in Sri Lanka"},
+    { type: 'image',   thumb: './Tripsdrill.jpg',    alt: 'Achterbahn im Erlebnispark Tripsdrill', caption: "Erlebnispark Tripsdrill, Achterbahn. \n\n *Keine direkte geschäftliche Verbindung oder Beauftragung durch Tripsdrill"},
+    { type: 'gallery', thumb: './Lak.webp',          alt: 'Lakonikos – Olivenöl aus Griechenland', images: ['./1.jpg', './2.jpg', './3.jpg', './5.jpg', './6.jpg', './LakÖl.png'], caption:"Lakonikos verkauft hochwertiges Olivenöl direkt aus Griechenland, als auch weitere Olivenprodukte.\n\nFür Lakonikos erstellte Ari ein Kochbuch sowie Videos als Werbung für Neu- und Bestandskunden." },
     // ↓ neues Projekt einfach hier als weiteres Objekt anhängen, z.B.:
-    // { type: 'image', thumb: './NeuesProjekt.jpg' },
+    // { type: 'image', thumb: './NeuesProjekt.jpg', alt: 'Kurze Bildbeschreibung' },
   ];
 
   function renderReferenzen() {
     const grid = document.getElementById('referenzen-grid');
     if (!grid) return; // Funktion tut nichts, wenn es die Seite/das Grid gar nicht gibt
 
-    projectData.forEach(project => {
+    // Vorschaubild mit alt-Text. Die ersten vier Kacheln sind beim Laden
+    // sichtbar und werden sofort geladen, alle weiteren erst beim Scrollen.
+    const makeThumb = (project, index) => {
+      const img = document.createElement('img');
+      img.src = project.thumb;
+      img.alt = project.alt || '';
+      img.decoding = 'async';
+      img.loading = index < 4 ? 'eager' : 'lazy';
+      return img;
+    };
+
+    projectData.forEach((project, index) => {
       const wrapper = document.createElement('div');
       // Kein ".animation"-Klasse hier: Auf referenzen.html soll die
       // Scroll-Einblend-Animation nicht laufen, nur auf der Startseite.
@@ -384,24 +491,24 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapper.classList.add('video-item', 'youtube-link');
         wrapper.setAttribute('data-youtube', project.youtube);
         if (project.caption) wrapper.setAttribute('data-caption', project.caption);
-        wrapper.innerHTML = `
-          <img src="${project.thumb}" alt="">
-          <div class="play-icon"></div>
-        `;
+        wrapper.appendChild(makeThumb(project, index));
+        const play = document.createElement('div');
+        play.className = 'play-icon';
+        wrapper.appendChild(play);
       } else if (project.type === 'gallery') {
         wrapper.classList.add('image-item');
-        // NEU: Hier geben wir jedem Bild in der Galerie die project.caption mit!
+        // Jedes Bild der Galerie bekommt die project.caption mit
         const galleryData = project.images.map(src => ({
           src: src,
           caption: project.caption || ''
         }));
         wrapper.setAttribute('data-gallery', JSON.stringify(galleryData));
-        wrapper.innerHTML = `<img src="${project.thumb}" alt="">`;
+        wrapper.appendChild(makeThumb(project, index));
       } else {
         wrapper.classList.add('image-item');
-        // NEU: Auch bei Einzelbildern das data-caption Attribut setzen!
+        // Auch bei Einzelbildern das data-caption Attribut setzen
         if (project.caption) wrapper.setAttribute('data-caption', project.caption);
-        wrapper.innerHTML = `<img src="${project.thumb}" alt="">`;
+        wrapper.appendChild(makeThumb(project, index));
       }
 
       grid.appendChild(wrapper);
@@ -409,6 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   renderReferenzen();
+  enhanceTiles(); // auch die per JS erzeugten Kacheln per Tastatur erreichbar machen
 
 });
 
@@ -418,12 +526,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const topbar = document.querySelector('.topbar');
 
   if (topbar) {
-    window.addEventListener('scroll', () => {
-      // Wenn weiter als 150px gescrollt wurde, Klasse hinzufügen
-      if (window.scrollY > 300) {
-        topbar.classList.add('scrolled');
-      } else {
-        topbar.classList.remove('scrolled');
-      }
-    });
+    // Ab 300px Scrolltiefe wird der Schriftzug "Alcedo Media" eingeblendet
+    const updateTopbar = () => {
+      topbar.classList.toggle('scrolled', window.scrollY > 300);
+    };
+    window.addEventListener('scroll', updateTopbar, { passive: true });
+    updateTopbar(); // auch nach Reload mitten auf der Seite korrekt
   }

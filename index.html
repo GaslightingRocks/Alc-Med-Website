@@ -3,10 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <meta name="description" content="Kreative Medienproduktion aus Leidenschaft: Alcedo-Media realisiert hochwertige Foto- und Videoprojekte sowie moderne Websites – von Produkt- und Portraitfotografie über Imagefilme bis zu individuellem Webdesign.">
-  <title>Alcedo Media</title>
+  <meta name="description" content="Kreative Medienproduktion aus Leidenschaft: Alcedo-Media realisiert hochwertige Foto- und Videoprojekte sowie moderne Websites – von Produkt- und Portraitfotografie über Imagefilme bis zu individuellem Webdesign.">
+  <title>Alcedo Media - Medienproduktion &amp; Webdesign</title>
+  <link rel="canonical" href="https://www.alcedo-online.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Alcedo Media">
+  <meta property="og:title" content="Alcedo Media - Medienproduktion &amp; Webdesign">
+  <meta property="og:description" content="Kreative Medienproduktion aus Leidenschaft: Alcedo-Media realisiert hochwertige Foto- und Videoprojekte sowie moderne Websites – von Produkt- und Portraitfotografie über Imagefilme bis zu individuellem Webdesign.">
+  <meta property="og:url" content="https://www.alcedo-online.com/">
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
-   <!-- Basis-Styles: die Reihenfolge ist bewusst gewählt und sollte
+
+  <!-- Selbst gehostete Schrift: früh laden, damit der Text nicht verzögert erscheint.
+       (Die @font-face-Regeln stehen in 03-typography.css.) -->
+  <link rel="preload" href="./fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/tabler-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Basis-Styles: die Reihenfolge ist bewusst gewählt und sollte
        beim Einbinden beibehalten werden (siehe Kommentare in den
        jeweiligen CSS-Dateien) -->
   <link rel="stylesheet" href="./01-reset.css">
@@ -19,18 +32,46 @@
   <link rel="stylesheet" href="./08-modal-lightbox.css">
   <link rel="stylesheet" href="./09-footer.css">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@300;400;600;700&display=swap" rel="stylesheet">
-
   <!-- MUSS zuletzt geladen werden, damit die @media-Overrides greifen -->
   <link rel="stylesheet" href="./10-responsive.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="icon" href="/Screenshot 2026-05-18 095350.png" type="image/png">
-  <link rel="shortcut icon" href="/Screenshot 2026-05-18 095350.png">
+
+  <link rel="icon" href="/Screenshot%202026-05-18%20095350.png" type="image/png">
+  <link rel="shortcut icon" href="/Screenshot%202026-05-18%20095350.png">
 </head>
 <body>
 
+  <!-- ── Topbar / Navigation ───────────────────────────────── -->
+
+<div class="topbar">
+    <div class="topbar-inner">
+
+      <a href="index.html" class="home-button">
+        <img src="./logo.svg" alt="Alcedo Logo" class="inline-logo">
+        <span class="navbar-brand-text">Alcedo Media</span>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Menü" aria-expanded="false" aria-controls="nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav" id="nav">
+        <li><a href="#work">Referenzen</a></li>
+        <li><a href="webdesign.html">Webdesign</a></li>
+        <li><a href="#about">Über uns</a></li>
+        <li><a href="#contacting">Kontakt</a></li>
+        
+      </ul>
+
+    </div>
+  </div>
+
+  <!-- Abdunklung der Seite bei offenem Menü -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+
+  <main>
   <!-- ── Hero-Bereich ──────────────────────────────────────── -->
 <br>
 <br>
@@ -67,35 +108,7 @@
   <h2 class="hero-subtitle">Ihr Partner für Medienproduktion &amp; Webdesign</h2>
 
 
-  <!-- ── Topbar / Navigation ───────────────────────────────── -->
 
-<div class="topbar">
-    <div class="topbar-inner">
-
-      <a href="index.html" class="home-button">
-        <img src="./logo.svg" alt="Alcedo Logo" class="inline-logo">
-        <span class="navbar-brand-text">Alcedo Media</span>
-      </a>
-
-      <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav" id="nav">
-        <li><a href="#work">Referenzen</a></li>
-        <li><a href="webdesign.html">Webdesign</a></li>
-        <li><a href="#about">Über uns</a></li>
-        <li><a href="#contacting">Kontakt</a></li>
-        
-      </ul>
-
-    </div>
-  </div>
-
-  <!--Für menü abdunklung der seite-->
-  <div class="menu-overlay" id="menuOverlay"></div>
   <!-- ── 3. Leistungen ─────────────────────────────────────── -->
 <section id="leist">
   <p class="section-label-big"></p>
@@ -139,42 +152,42 @@
 
 
       <!-- Video-Items: data-youtube = YouTube-Video-ID -->
-      <a href="#" data-youtube="0O08ParzMEc?si=DoXPtKa6760mO6k_"  data-caption="2020 wurde der Song Jerusalema von Master KG durch selbstaufgenommene Tanzvideos zu einem weltweiten viralen Hit. Dieses Videos ist als teil dieser Challange entstanden.&#10;&#10; ~Ari wirkte an der gesamten Produktion bei AP-Film mit, von der Planung über die Durchführung der Videoaufnahmen bis zur finalen Schnittbearbeitung" class="gallery-item-wrapper video-item animation youtube-link">
-        <img src="./KBF Jerus.webp" alt="KBF Jerusalem">
+      <a href="#" data-youtube="0O08ParzMEc?si=DoXPtKa6760mO6k_"  data-caption="2020 wurde der Song Jerusalema von Master KG durch selbstaufgenommene Tanzvideos zu einem weltweiten viralen Hit. Dieses Video ist als Teil dieser Challenge entstanden.&#10;&#10; ~Ari wirkte an der gesamten Produktion bei AP-Film mit, von der Planung über die Durchführung der Videoaufnahmen bis zur finalen Schnittbearbeitung" class="gallery-item-wrapper video-item animation youtube-link">
+        <img src="./KBF Jerus.webp" alt="Jerusalema-Challenge Video" loading="lazy" decoding="async">
         <div class="play-icon"></div>
       </a>
 
-      <a href="#" data-youtube="JMG1xBxL0fE?si=UpP2_S_4k72Jt41C"  data-caption="Die Kreiskliniken Reutlingen teilen in diesem Video ihre unterstüützung der Stern Pflegepedition mit. Bessere Arbeitsbedingungen, mehr Gehalt, mehr Wertschätzung – das fordert die stern-Bundestagspetition.&#10;&#10;~Ari wirkte an der gesamten Produktion bei AP-Film, von der Planung über die Durchführung der Videoaufnahmen bis zur finalen Schnittbearbeitung" class="gallery-item-wrapper video-item animation youtube-link">
-        <img src="./KK RL.webp" alt="Kreisklinik Reutlingen">
+      <a href="#" data-youtube="JMG1xBxL0fE?si=UpP2_S_4k72Jt41C"  data-caption="Die Kreiskliniken Reutlingen teilen in diesem Video ihre Unterstützung der stern-Pflegepetition mit. Bessere Arbeitsbedingungen, mehr Gehalt, mehr Wertschätzung – das fordert die stern-Bundestagspetition.&#10;&#10;~Ari wirkte an der gesamten Produktion bei AP-Film, von der Planung über die Durchführung der Videoaufnahmen bis zur finalen Schnittbearbeitung" class="gallery-item-wrapper video-item animation youtube-link">
+        <img src="./KK RL.webp" alt="Kreiskliniken Reutlingen – Video zur Pflegepetition" loading="lazy" decoding="async">
         <div class="play-icon"></div>
       </a>
 
       <a href="#" data-youtube="L6qSjLmOwjU?si=tO8hRNcLg51GVo6A"  data-caption=" 911 MILLENNIUM haben das größte Buch der Welt über den 911er Porsche geschaffen – exklusiv, streng limitiert und nummeriert.&#10;&#10;~Ari hat bei AP-Film in der Postproduktion mitgewirkt" class="gallery-item-wrapper video-item animation youtube-link">
-        <img src="./911MilThum.png" alt="911 Millionen">
+        <img src="./911MilThum.png" alt="911 Millennium – Video zum Buchprojekt" loading="lazy" decoding="async">
         <div class="play-icon"></div>
       </a>
 
       <div class="gallery-item-wrapper image-item animation"
      data-gallery='[
-       {"src":"./Leder1.webp", "caption":"Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/ \n\n~Milian erstellte Produktfotos von Lederprodukten welche auf der Website von Dickmann Leder verwendet werden."},
-       {"src":"./Leder2.webp", "caption":"Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/ \n\n~Milian erstellte Produktfotos von Lederprodukten welche auf der Website von Dickmann Leder verwendet werden."},
-       {"src":"./Leder3.webp", "caption":"Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/ \n\n~Milian erstellte Produktfotos von Lederprodukten welche auf der Website von Dickmann Leder verwendet werden."},
-       {"src":"./Leder4.webp", "caption":"Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/ \n\n~Milian erstellte Produktfotos von Lederprodukten welche auf der Website von Dickmann Leder verwendet werden."}
+       {"src":"./Leder1.webp", "caption":"Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/ \n\n~Milian erstellte Produktfotos von Lederprodukten, welche auf der Website von Dickmann Leder verwendet werden."},
+       {"src":"./Leder2.webp", "caption":"Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/ \n\n~Milian erstellte Produktfotos von Lederprodukten, welche auf der Website von Dickmann Leder verwendet werden."},
+       {"src":"./Leder3.webp", "caption":"Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/ \n\n~Milian erstellte Produktfotos von Lederprodukten, welche auf der Website von Dickmann Leder verwendet werden."},
+       {"src":"./Leder4.webp", "caption":"Produktfotografie für Ledergroßhandel\nhttps://www.d-leder.com/autoleder-leder-f-auto-oldtimer/ \n\n~Milian erstellte Produktfotos von Lederprodukten, welche auf der Website von Dickmann Leder verwendet werden."}
      ]'>
-  <img src="./LederDeckblatt.webp" alt="DICKMANN LEDER">
+  <img src="./LederDeckblatt.webp" alt="Produktfotografie für Dickmann Leder" loading="lazy" decoding="async">
 </div>
 
 <div class="gallery-item-wrapper image-item animation"
      data-gallery='[
-       {"src":"./wedding4.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
-       {"src":"./wedding1.webp",  "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
-       {"src":"./wedding3.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
-       {"src":"./wedding5.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
-       {"src":"./wedding7.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
-       {"src":"./wedding6.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
-       {"src":"./wedding2.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"}
+       {"src":"./wedding4.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit, welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
+       {"src":"./wedding1.webp",  "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit, welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
+       {"src":"./wedding3.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit, welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
+       {"src":"./wedding5.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit, welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
+       {"src":"./wedding7.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit, welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
+       {"src":"./wedding6.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit, welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"},
+       {"src":"./wedding2.webp", "caption":"Hochzeit Fotografie\nEin Einblick in ein paar Bilder einer Hochzeit, welche Ari mit Fotos festgehalten hat.\n*Zensiert zum Schutz der Privatsphäre"}
      ]'>
-  <img src="./DeckHoch2.webp" alt="Hochzeitsfotografie">
+  <img src="./DeckHoch2.webp" alt="Hochzeitsfotografie" loading="lazy" decoding="async">
 </div>
 
 
@@ -212,19 +225,19 @@
        {"src":"./wedding5.webp", "caption":"Portraitfotografie\n*Zensiert zum Schutz der Privatsphäre"},
        {"src":"./wedding1.webp", "caption":"Portraitfotografie\n*Zensiert zum Schutz der Privatsphäre"} 
      ]'>
-  <img src="./DeckPort.webp" alt="Portraits">
+  <img src="./DeckPort.webp" alt="Portraitfotografie" loading="lazy" decoding="async">
 </div>
 
 
 <div class="gallery-item-wrapper image-item animation"
      data-gallery='[
-       {"src":"./a3.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Srilanka"},
-       {"src":"./a4.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Srilanka"},
-       {"src":"./a2.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Srilanka"},
-       {"src":"./a5.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Srilanka"},
-       {"src":"./a1.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Srilanka"}
+       {"src":"./a3.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Sri Lanka"},
+       {"src":"./a4.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Sri Lanka"},
+       {"src":"./a2.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Sri Lanka"},
+       {"src":"./a5.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Sri Lanka"},
+       {"src":"./a1.webp", "caption":"Diese Bilder entstanden im Yala-Nationalpark in Sri Lanka"}
      ]'>
-  <img src="./TiereDeck.webp" alt="Animals">
+  <img src="./TiereDeck.webp" alt="Tierfotografie aus dem Yala-Nationalpark" loading="lazy" decoding="async">
 </div>
 
 
@@ -246,12 +259,12 @@
         </div>
         <h2 class="about-title">Medien als Leidenschaft</h2>
         <div class="text-bio">
-          <p>Hey, wir sind Ari und Milian. Seitdem wir klein sind, brennen wir für Fotografie und Videografie. Mit uns haben Sie immer ein Team an ihrer Seite, welches für Ihre Projekte mit Überzeugung und Leidenschaft alles gibt. Neben Foto und Video gestalten und bauen wir auch Websites – von der ersten Idee bis zum Livegang.</p>
+          <p>Hey, wir sind Ari und Milian. Seitdem wir klein sind, brennen wir für Fotografie und Videografie. Mit uns haben Sie immer ein Team an Ihrer Seite, welches für Ihre Projekte mit Überzeugung und Leidenschaft alles gibt. Neben Foto und Video gestalten und bauen wir auch Websites – von der ersten Idee bis zum Livegang.</p>
         </div>
       </div>
 
       <div class="about-img-wrapper animation">
-        <img src="./PlaceholderFürPortrait.png" class="about-img" alt="Porträtfoto">
+        <img src="./PlaceholderFürPortrait.png" class="about-img" alt="Porträtfoto" loading="lazy" decoding="async">
       </div>
 
     </div>
@@ -262,21 +275,20 @@
 
   <div class="cta-card">
 
-    <p class="section-label-mid+" style="margin-bottom: 0.1rem;">
-      Projekt starten?
-    </p>
+    <h2 class="cta-title">Projekt starten?</h2>
 
-    <p style="margin-bottom: 2rem; color: rgba(255, 255, 255, 0.527)">
-      Lass uns gemeinsam Ideen zum Leben erwecken.
-    </p>
+    <p>Lassen Sie uns gemeinsam Ideen zum Leben erwecken.</p>
 
     <form id="kontaktform" class="contact-form">
 
-      <input type="text" name="name" placeholder="Ihr Name / Firma" required>
+      <input type="text" name="name" placeholder="Ihr Name / Firma" autocomplete="name" aria-label="Ihr Name / Firma" required>
 
-      <input type="email" name="email" placeholder="Ihre Email / Nummer" required>
+      <!-- type="text" statt "email": Das Feld soll auch Telefonnummern annehmen
+           (ein E-Mail-Feld würde sie ablehnen). Eine eingegebene E-Mail-Adresse
+           wird per JS als Antwortadresse (_replyto) an Formspree übergeben. -->
+      <input type="text" name="kontakt" placeholder="Ihre Email / Nummer" autocomplete="email" aria-label="Ihre E-Mail-Adresse oder Telefonnummer" required>
 
-      <textarea name="message" rows="5" placeholder="Ihre Nachricht..." required></textarea>
+      <textarea name="message" rows="5" placeholder="Ihre Nachricht..." aria-label="Ihre Nachricht" required></textarea>
 
       <button type="submit">Nachricht Senden</button>
 
@@ -285,6 +297,7 @@
   </div>
 
 </section>
+  </main>
 
   <!-- ── Footer ────────────────────────────────────────────── -->
 
@@ -295,18 +308,15 @@
       <div class="footer-links">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
-        
-        <a href="https://www.instagram.com/ariusha_wbr/" target="_blank" >
-      Instagram
-    </a>
+        <a href="https://www.instagram.com/ariusha_wbr/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
   </footer>
 
   <!-- ── YouTube-Modal ─────────────────────────────────────── -->
-  <div id="youtube-modal" class="modal">
+  <div id="youtube-modal" class="modal" role="dialog" aria-modal="true" aria-label="Video">
     <div class="viewer-panel">
-      <span class="close-btn">&times;</span>
+      <span class="close-btn" role="button" tabindex="0" aria-label="Schließen">&times;</span>
       <div class="viewer-scroll">
 
         <div class="viewer-media">
@@ -318,8 +328,9 @@
             </div>
             <iframe id="youtube-iframe"
               src=""
-              frameborder="0"
+              title="YouTube-Video"
               allow="autoplay; encrypted-media"
+              referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen>
             </iframe>
           </div>
@@ -334,9 +345,9 @@
   </div>
 
   <!-- ── Bild-Lightbox ─────────────────────────────────────── -->
-  <div id="image-lightbox">
+  <div id="image-lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht">
     <div class="viewer-panel">
-      <span class="lightbox-close">&times;</span>
+      <span class="lightbox-close" role="button" tabindex="0" aria-label="Schließen">&times;</span>
       <div class="viewer-scroll">
 
         <div class="viewer-media">

@@ -132,3 +132,52 @@
     font-size: 1rem;
   }
 }
+
+/* ── Reduzierte Bewegung ──────────────────────────────────────
+   Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat,
+   sieht alle Inhalte sofort im Endzustand, ohne Einblend-/Zeichen-
+   Animationen. Für alle anderen ändert sich nichts. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-text {
+    clip-path: none;
+    animation: none;
+  }
+
+  .reveal-beam {
+    display: none;
+  }
+
+  .hero-subtitle {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .draw-item {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+    animation: none;
+  }
+
+  .eye {
+    opacity: 1;
+    animation: none;
+  }
+
+  .animation,
+  .leist-card,
+  .section-label-mid,
+  .web-intro {
+    animation: none;
+  }
+
+  .contact-form {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

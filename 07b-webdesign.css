@@ -216,12 +216,3 @@
 .web-card--cta .web-card-btn {
   align-self: center;
 }
-
-/* ── Überschrift in der CTA-Karte ─────────────────────────── */
-
-.web-cta-title {
-  margin: 0 0 1rem;
-  font-size: clamp(1.2rem, 4vw, 1.8rem);
-  letter-spacing: 0.15em;
-  font-weight: 600;
-}

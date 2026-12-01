@@ -15,17 +15,11 @@
    style.css – ganz egal, in welcher Reihenfolge die anderen
    CSS-Dateien eingebunden werden.
 
-   ⚠️ Hinweis (kein neuer Fehler, nur sichtbar gemacht):
-   Es gibt zwei @keyframes mit dem Namen "fadeIn" (weiter unten
-   markiert). Die ZWEITE Definition (für die Logo-Augen ".eye")
-   überschreibt die erste (für ".contact-form") komplett – dadurch
-   animiert ".contact-form" aktuell effektiv nur die Opacity,
-   nicht das eigentlich in der ersten Regel gemeinte
-   translateY(20px) → 0. Das war schon in der alten style.css so.
-   Falls das nicht beabsichtigt ist: einer der beiden Regeln einen
-   eigenen Namen geben (z. B. "fadeInUp" für das Kontaktformular)
-   und die zugehörige animation-Eigenschaft in
-   07-content-sections.css entsprechend anpassen.
+   ✅ Behoben: Früher gab es zwei @keyframes mit dem Namen "fadeIn".
+   Die zweite (Logo-Augen) überschrieb die erste (Kontaktformular),
+   dadurch blieb das Formular dauerhaft 20px zu tief stehen. Die
+   Formular-Animation heißt jetzt "fadeInUp" (siehe unten), "fadeIn"
+   gehört nur noch zu den Logo-Augen (.eye).
    ============================================================= */
 
 /* Sanftes Einblenden des Hero-Untertitels (.hero-subtitle) */
@@ -36,8 +30,8 @@
   }
 }
 
-/* 1. Definition von "fadeIn" – gedacht für .contact-form */
-@keyframes fadeIn {
+/* Einblenden von unten – für .contact-form (früher: zweites "fadeIn") */
+@keyframes fadeInUp {
   to {
     opacity: 1;
     transform: translateY(0);
@@ -122,9 +116,7 @@
   }
 }
 
-/* 2. Definition von "fadeIn" – gedacht für die Logo-Augen (.eye).
-   Gewinnt aktuell gegen die erste Definition oben (siehe
-   Hinweis im Datei-Kopf). */
+/* Einblenden der Logo-Augen (.eye) */
 @keyframes fadeIn {
   to {
     opacity: 1;

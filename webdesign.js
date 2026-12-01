@@ -19,20 +19,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuOverlay = document.getElementById('menuOverlay');
 
   if (hamburger && nav) {
-    const closeMenu = () => {
-      hamburger.classList.remove('open');
-      nav.classList.remove('open');
-      document.body.classList.remove('menu-open');
+    const setMenu = (open) => {
+      hamburger.classList.toggle('open', open);
+      nav.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
     };
 
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      nav.classList.toggle('open');
-      document.body.classList.toggle('menu-open');
-    });
+    hamburger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 
-    if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    if (menuOverlay) menuOverlay.addEventListener('click', () => setMenu(false));
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+
+    // Esc schließt das Menü (wie in JSFIle.js)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setMenu(false);
+        hamburger.focus();
+      }
+    });
   }
 
   /* ── 2. Navbar-Schriftzug beim Scrollen ───────────────── */

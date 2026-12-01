@@ -2,36 +2,45 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Datenschutzerklärung von Alcedo Media: Informationen zu Hosting, Kontaktformular, YouTube-Einbindung und Ihren Rechten.">
   <title>Datenschutz - Alcedo Media</title>
-   <link rel="icon" type="image/svg+xml" href="./logo.svg">
-   <link rel="stylesheet" href="./01-reset.css">
-  <link rel="stylesheet" href="./02-animations.css">
+  <link rel="canonical" href="https://www.alcedo-online.com/datenschutz.html">
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+
+  <!-- Selbst gehostete Schrift: früh laden, damit der Text nicht verzögert erscheint.
+       (Die @font-face-Regeln stehen in 03-typography.css.) -->
+  <link rel="preload" href="./fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Schlanke Einbindung: Diese Seite braucht weder Animationen, Hero, Galerie
+       noch Lightbox. Kommt hier ein neues Element dazu, die passende CSS-Datei
+       aus der Startseite ergänzen (gleiche Reihenfolge beibehalten). -->
+  <link rel="stylesheet" href="./01-reset.css">
   <link rel="stylesheet" href="./03-typography.css">
   <link rel="stylesheet" href="./04-navigation.css">
-  <link rel="stylesheet" href="./05-hero-intro.css">
-  <link rel="stylesheet" href="./06-gallery.css">
-  <link rel="stylesheet" href="./07-content-sections.css">
-  <link rel="stylesheet" href="./08-modal-lightbox.css">
   <link rel="stylesheet" href="./09-footer.css">
+
   <!-- MUSS zuletzt geladen werden, damit die @media-Overrides greifen -->
   <link rel="stylesheet" href="./10-responsive.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="icon" href="/Screenshot 2026-05-18 095350.png" type="image/png">
-  <link rel="shortcut icon" href="/Screenshot 2026-05-18 095350.png">
+
+  <link rel="icon" href="/Screenshot%202026-05-18%20095350.png" type="image/png">
+  <link rel="shortcut icon" href="/Screenshot%202026-05-18%20095350.png">
 </head>
 <body>
 
 
-<div class="topbar">
+<div class="topbar topbar--brand">
   <div class="topbar-inner">
     <a href="index.html" class="home-button">
-      <img src="./logo.svg" alt="Alcedo Logo" class="inline-logo"></a>
+      <img src="./logo.svg" alt="Alcedo Logo" class="inline-logo">
       <span class="navbar-brand-text">Alcedo Media</span>
+    </a>
   </div>
 </div>
 
+<main>
 <section>
-  <h1 style="margin-top: 2rem;">Datenschutz</h1>
+  <h1 class="legal-title">Datenschutz</h1>
   <div class="impUdat">
 
     <h3>1. Hosting (GitHub Pages)</h3>
@@ -60,18 +69,20 @@
 
   </div>
 </section>
-<a style="padding-bottom: 6rem;"></a>
+</main>
 
 
-<footer>
-  <div class="footer-content">
-    <p>&copy; 2026 Alcedo Media</p>
-    <div class="footer-links">
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 Alcedo Media</p>
+      <p>website by Alcedo Media</p>
+      <div class="footer-links">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="https://www.instagram.com/ariusha_wbr/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
 
 

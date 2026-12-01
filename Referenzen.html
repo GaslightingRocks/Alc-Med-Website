@@ -5,8 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Alle Referenzen von Alcedo Media – Foto- und Videoprojekte, Hochzeiten, Kampagnen und mehr.">
   <title>Referenzen - Alcedo Media</title>
+  <link rel="canonical" href="https://www.alcedo-online.com/Referenzen.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Alcedo Media">
+  <meta property="og:title" content="Referenzen - Alcedo Media">
+  <meta property="og:description" content="Alle Referenzen von Alcedo Media – Foto- und Videoprojekte, Hochzeiten, Kampagnen und mehr.">
+  <meta property="og:url" content="https://www.alcedo-online.com/Referenzen.html">
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
-   <link rel="stylesheet" href="./01-reset.css">
+
+  <!-- Selbst gehostete Schrift: früh laden, damit der Text nicht verzögert erscheint.
+       (Die @font-face-Regeln stehen in 03-typography.css.) -->
+  <link rel="preload" href="./fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="./01-reset.css">
   <link rel="stylesheet" href="./02-animations.css">
   <link rel="stylesheet" href="./03-typography.css">
   <link rel="stylesheet" href="./04-navigation.css">
@@ -15,61 +27,73 @@
   <link rel="stylesheet" href="./07-content-sections.css">
   <link rel="stylesheet" href="./08-modal-lightbox.css">
   <link rel="stylesheet" href="./09-footer.css">
+
   <!-- MUSS zuletzt geladen werden, damit die @media-Overrides greifen -->
   <link rel="stylesheet" href="./10-responsive.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="icon" href="/Screenshot 2026-05-18 095350.png" type="image/png">
-  <link rel="shortcut icon" href="/Screenshot 2026-05-18 095350.png">
+
+  <link rel="icon" href="/Screenshot%202026-05-18%20095350.png" type="image/png">
+  <link rel="shortcut icon" href="/Screenshot%202026-05-18%20095350.png">
 </head>
 <body>
-    <!-- So funktioniert's, kurz erklärt: index.html: Galerie bleibt exakt wie vorher, 
-    darunter der neue Button Alle Referenzen ansehen 
-    → verlinkt auf referenzen.html.
-    referenzen.html: enthält nur ein leeres div class="gallery" id="referenzen-grid" Kein einziges Projekt steht im HTML.
-    JSFIle.js: hier liegt jetzt das eigentliche Herzstück, die projectData-Liste 
-    – ein Array mit einem Objekt pro Projekt. Beim Laden der Seite läuft renderReferenzen() 
-    einmal durch diese Liste und baut für jedes Objekt automatisch die passende Kachel 
-    (Bild, Video-Vorschau oder Mehrbild-Galerie) und hängt sie ins #referenzen-grid ein. 
-    → Ein neues Projekt hinzufügen heißt für dich künftig nur: ein neues Objekt in die Liste schreiben, z. B. -->
+  <!-- Die Kacheln werden von JSFIle.js aus der Liste "projectData" erzeugt (Abschnitt 6).
+       Neues Projekt = neues Objekt in dieser Liste, hier im HTML muss nichts geändert werden. -->
 
 
   <!-- ── Topbar / Navigation ───────────────────────────────── -->
-  <div class="topbar">
+  <div class="topbar topbar--brand">
     <div class="topbar-inner">
+
       <a href="index.html" class="home-button">
-        <img src="./logo.svg" alt="Alcedo Logo" class="inline-logo"> Alcedo Media
+        <img src="./logo.svg" alt="Alcedo Logo" class="inline-logo">
+        <span class="navbar-brand-text">Alcedo Media</span>
       </a>
-      <ul class="nav">
+
+      <button class="hamburger" id="hamburger" aria-label="Menü" aria-expanded="false" aria-controls="nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Medienproduktion</a></li>
+        <li><a href="webdesign.html">Webdesign</a></li>
         <li><a href="index.html#contacting">Kontakt</a></li>
       </ul>
+
     </div>
   </div>
 
+  <!-- Abdunklung der Seite bei offenem Menü -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <main>
   <!-- ── Referenzen-Übersicht ─────────────────────────────── -->
   <section id="referenzen-page">
-    <p class="section-label-mid" style="margin-top: 2rem;">Alle Referenzen</p>
+    <h1 class="section-label-mid" style="margin-top: 2rem;">Alle Referenzen</h1>
 
     <div class="gallery" id="referenzen-grid">
       <!-- Wird automatisch von JSFIle.js aus der projectData-Liste befüllt -->
     </div>
   </section>
+  </main>
 
   <!-- ── Footer ────────────────────────────────────────────── -->
   <footer>
     <div class="footer-content">
       <p>&copy; 2026 Alcedo Media</p>
+      <p>website by Alcedo Media</p>
       <div class="footer-links">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
-        <a href="https://www.instagram.com/ariusha_wbr/" target="_blank">Instagram</a>
+        <a href="https://www.instagram.com/ariusha_wbr/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
   </footer>
 
   <!-- ── YouTube-Modal ─────────────────────────────────────── -->
-  <div id="youtube-modal" class="modal">
+  <div id="youtube-modal" class="modal" role="dialog" aria-modal="true" aria-label="Video">
     <div class="viewer-panel">
-      <span class="close-btn">&times;</span>
+      <span class="close-btn" role="button" tabindex="0" aria-label="Schließen">&times;</span>
       <div class="viewer-scroll">
 
         <div class="viewer-media">
@@ -81,8 +105,9 @@
             </div>
             <iframe id="youtube-iframe"
               src=""
-              frameborder="0"
+              title="YouTube-Video"
               allow="autoplay; encrypted-media"
+              referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen>
             </iframe>
           </div>
@@ -97,9 +122,9 @@
   </div>
 
   <!-- ── Bild-Lightbox ─────────────────────────────────────── -->
-  <div id="image-lightbox">
+  <div id="image-lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht">
     <div class="viewer-panel">
-      <span class="lightbox-close">&times;</span>
+      <span class="lightbox-close" role="button" tabindex="0" aria-label="Schließen">&times;</span>
       <div class="viewer-scroll">
 
         <div class="viewer-media">

@@ -1,6 +1,7 @@
 /* =============================================================
    03-typography.css – Alcedo Media
    -------------------------------------------------------------
+   Schriften (selbst gehostet, kein Google/jsDelivr) und
    Schrift-bezogene Basis-Styles, die auf mehreren Seiten
    wiederverwendet werden: Überschriften, die großen Section-
    Labels ("REFERENZEN", "ZUFRIEDENE KUNDEN" …), Fließtext-Farbe
@@ -10,6 +11,81 @@
    liegen bewusst NICHT hier, sondern in 05-hero-intro.css, weil
    sie eng mit der Logo-Animation der Startseite zusammenhängen.
    ============================================================= */
+
+/* ── Schriften ─────────────────────────────────────────────────
+   Syne (Variable Font, SIL OFL). Der Gewichtsbereich ist bewusst
+   400–700: Das entspricht exakt dem, was zuvor über Google Fonts
+   geladen wurde (800 wurde dort auf 700 begrenzt). Wer die
+   Überschriften kräftiger möchte, ändert 400 700 → 400 800.
+   Der Browser lädt die Latin-Ext-Datei nur, wenn ein Zeichen
+   daraus tatsächlich vorkommt (unicode-range). */
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/syne-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/syne-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* Ersatzschrift mit angepassten Maßen (Arial skaliert auf Syne-
+   Breite/Höhe): verhindert Layout-Sprünge, solange Syne lädt. */
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 98.6%;
+  ascent-override: 93.8%;
+  descent-override: 27.9%;
+  line-gap-override: 0%;
+}
+
+/* ── Icon-Schrift (Tabler Icons, MIT-Lizenz) ───────────────────
+   Nur die tatsächlich verwendeten Icons sind enthalten (~1–2 KB
+   statt 761 KB). Neues Icon eingebaut? Dann ausführen:
+       python3 _tools/build-icons.py
+   Das Skript aktualisiert diesen Block und die Schriftdatei. */
+/* ICONS:START */
+/* Automatisch erzeugt von _tools/build-icons.py – nicht von Hand ändern. */
+@font-face {
+  font-family: "tabler-icons";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("./fonts/tabler-icons-subset.woff2") format("woff2");
+}
+
+.ti {
+  font-family: "tabler-icons" !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ti-arrow-right:before { content: "\ea1f"; }
+.ti-camera:before { content: "\ea54"; }
+.ti-chevron-left:before { content: "\ea60"; }
+.ti-chevron-right:before { content: "\ea61"; }
+.ti-code:before { content: "\ea77"; }
+.ti-device-mobile:before { content: "\ea8a"; }
+.ti-external-link:before { content: "\ea99"; }
+.ti-layout:before { content: "\eadb"; }
+.ti-rocket:before { content: "\ec45"; }
+.ti-video:before { content: "\ed22"; }
+/* ICONS:END */
 
 h1, h2 {
   color: white;
@@ -42,21 +118,15 @@ h1, h2 {
   animation: cardFadeIn 4s linear 1s both;
 }
 
-/* Variante von .section-label-mid mit etwas kleinerer Schrift,
-   z. B. für "Projekt starten?" im CTA-Bereich */
-.section-label-mid+ {
-  font-size: 1.5rem;
-  text-align: center;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgb(255, 255, 255);
-  margin-bottom: 1.5rem;
-  font-weight: 1000;
-}
-
 /* Standard-Textfarbe für Fließtext-Blöcke (z. B. "Über mich") */
 .text-bio {
   color: white;
+}
+
+/* Überschrift auf Impressum & Datenschutz (vorher inline-Style,
+   auf beiden Seiten unterschiedlich: 4rem bzw. 2rem) */
+.legal-title {
+  margin-top: 2rem;
 }
 
 /* Fließtext für Impressum & Datenschutz

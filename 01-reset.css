@@ -11,6 +11,10 @@
 
    Diese Datei sollte als ERSTES Stylesheet geladen werden,
    direkt nach dem Öffnen von <head>.
+
+   Die Schrift „Syne“ ist selbst gehostet (@font-face in
+   03-typography.css). „Syne Fallback“ ist ein metrik-angepasster
+   Ersatz, damit der Text beim Nachladen der Schrift nicht springt.
    ============================================================= */
 
 /* ── Box-Modell vereinheitlichen ──────────────────────────── */
@@ -33,12 +37,19 @@ body {
 
 /* Globale Schriftart für Fließtexte */
 body, p {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Syne', 'Syne Fallback', sans-serif;
+}
+
+/* Formularelemente erben die Schrift NICHT automatisch vom Browser –
+   ohne diese Regel erscheinen Eingabefelder und Buttons in der
+   System-Schrift statt in Syne. */
+button, input, textarea, select {
+  font-family: inherit;
 }
 
 /* Schriftart & Styling für Überschriften und Labels */
 h1, h2, h3, .section-label-mid, .section-label-big, .reveal-text {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Syne', 'Syne Fallback', sans-serif;
   letter-spacing: 0.05em; /* Leichtes Spacing wirkt bei Syne besonders edel */
 }
 
@@ -79,6 +90,15 @@ section {
 section + section {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
+/* ── Tastatur-Fokus (nur sichtbar bei Bedienung per Tastatur) ──
+   Einheitlicher Fokusring im Violett der Seite. Maus-Nutzer sehen
+   davon nichts. Einzelne Komponenten (z. B. a.leist-card) haben
+   eigene, gleich aussehende Regeln und bleiben davon unberührt. */
+:focus-visible {
+  outline: 2px solid rgb(200, 120, 200);
+  outline-offset: 3px;
+}
+
 /* ── Bilder-Schutz (Abschreckung) ──────────────────────────── */
 img, video {
   -webkit-user-drag: none;      /* kein Ziehen auf den Desktop */
